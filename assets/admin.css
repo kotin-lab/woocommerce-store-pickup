@@ -1,0 +1,228 @@
+/* WooCommerce Store Pickup Admin Styles */
+
+.pickup-settings-section,
+.pickup-locations-section {
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.pickup-settings-section h2,
+.pickup-locations-section h2 {
+  margin-top: 0;
+  color: #1d2327;
+  border-bottom: 1px solid #c3c4c7;
+  padding-bottom: 10px;
+}
+
+.pickup-location-item {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 15px 0;
+  position: relative;
+}
+
+.pickup-location-item:hover {
+  border-color: #2271b1;
+  box-shadow: 0 0 0 1px #2271b1;
+}
+
+.location-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.location-header h3 {
+  margin: 0;
+  color: #1d2327;
+  font-size: 1.1em;
+}
+
+.location-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #2c3338;
+}
+
+.location-toggle input[type="checkbox"] {
+  transform: scale(1.2);
+}
+
+.pickup-location-item .form-table th {
+  width: 150px;
+  font-weight: 600;
+  color: #2c3338;
+}
+
+.pickup-location-item .form-table td {
+  padding: 8px 0;
+}
+
+.pickup-location-item .regular-text,
+.pickup-location-item .large-text {
+  border: 1px solid #8c8f94;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.pickup-location-item .regular-text:focus,
+.pickup-location-item .large-text:focus {
+  border-color: #2271b1;
+  box-shadow: 0 0 0 1px #2271b1;
+  outline: none;
+}
+
+.remove-location {
+  background: #d63638;
+  border-color: #d63638;
+  color: #fff;
+  border-radius: 4px;
+  padding: 8px 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.remove-location:hover {
+  background: #b32d2e;
+  border-color: #b32d2e;
+}
+
+#add-location {
+  background: #2271b1;
+  border-color: #2271b1;
+  color: #fff;
+  border-radius: 4px;
+  padding: 10px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  margin: 20px 0;
+}
+
+#add-location:hover {
+  background: #135e96;
+  border-color: #135e96;
+}
+
+.submit-section {
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 782px) {
+  .location-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .pickup-location-item .form-table th,
+  .pickup-location-item .form-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .pickup-location-item .form-table th {
+    margin-bottom: 5px;
+  }
+}
+
+/* Success/Error Messages */
+.notice.notice-success {
+  border-left-color: #00a32a;
+}
+
+.notice.notice-error {
+  border-left-color: #d63638;
+}
+
+/* Loading State */
+.pickup-location-item.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.pickup-location-item.loading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #2271b1;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Form Validation */
+.pickup-location-item input:invalid,
+.pickup-location-item textarea:invalid {
+  border-color: #d63638;
+  box-shadow: 0 0 0 1px #d63638;
+}
+
+.pickup-location-item input:valid,
+.pickup-location-item textarea:valid {
+  border-color: #00a32a;
+}
+
+/* Tooltip styles for help text */
+.help-tip {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+  color: #646970;
+  margin-left: 5px;
+}
+
+.help-tip:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1d2327;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 1000;
+}
+
+.help-tip:hover::before {
+  content: "";
+  position: absolute;
+  bottom: 117%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #1d2327;
+  z-index: 1000;
+}
