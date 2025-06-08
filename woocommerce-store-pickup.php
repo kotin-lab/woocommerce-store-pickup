@@ -159,7 +159,7 @@ class WC_Store_Pickup
     add_action('admin_enqueue_scripts', array($this, 'admin_scripts'));
     add_action('wp_footer', array($this, 'checkout_scripts'));
     add_action('woocommerce_before_checkout_form', array($this, 'add_shipping_pickup_choice'), 5);
-    add_action('woocommerce_after_order_notes', array($this, 'add_pickup_locations_field'));
+    add_action('woocommerce_before_checkout_billing_form', array($this, 'add_pickup_locations_field'));
     add_action('woocommerce_checkout_update_order_meta', array($this, 'save_pickup_location'), 5);
     add_action('woocommerce_admin_order_data_after_shipping_address', array($this, 'display_pickup_location_admin'));
     add_action('woocommerce_email_order_details', array($this, 'add_pickup_info_to_email'), 10, 4);
