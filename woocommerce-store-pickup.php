@@ -1211,11 +1211,6 @@ jQuery(document).ready(function($) {
   font-size: 0.9em;
 }
 
-/* Hide original shipping method selection when enhanced UI is active */
-body.enhanced-shipping-pickup .woocommerce-shipping-methods {
-  display: none !important;
-}
-
 .checkout-pickup-mode .woocommerce-shipping-fields {
   opacity: 0.5;
   pointer-events: none;
@@ -1329,13 +1324,13 @@ body.checkout-pickup-mode #billing_phone_field {
       if ($pickup_data) {
         echo '<div class="pickup-location-info" style="background: rgba(60,159,81,0.075); border: 1px solid rgb(60,159,81); border-radius: 5px; padding: 15px; margin-top: 10px;">';
         echo '<h3 style="margin-top: 0;">🏪 ' . __('Pickup Location', 'wc-store-pickup') . '</h3>';
-        echo '<p><strong>' . __('Store:', 'wc-store-pickup') . '</strong> ' . esc_html($pickup_data['name']) . '</p>';
-        echo '<p><strong>' . __('Address:', 'wc-store-pickup') . '</strong> ' . esc_html($pickup_data['address']) . '</p>';
+        echo '<p style="margin:4px 0;"><strong>' . __('Store:', 'wc-store-pickup') . '</strong> ' . esc_html($pickup_data['name']) . '</p>';
+        echo '<p style="margin:4px 0;"><strong>' . __('Address:', 'wc-store-pickup') . '</strong> ' . esc_html($pickup_data['address']) . '</p>';
         if (!empty($pickup_data['phone'])) {
-          echo '<p><strong>' . __('Phone:', 'wc-store-pickup') . '</strong> ' . esc_html($pickup_data['phone']) . '</p>';
+          echo '<p style="margin:4px 0;"><strong>' . __('Phone:', 'wc-store-pickup') . '</strong> ' . esc_html($pickup_data['phone']) . '</p>';
         }
         if (!empty($pickup_data['hours'])) {
-          echo '<p><strong>' . __('Hours:', 'wc-store-pickup') . '</strong> ' . esc_html($pickup_data['hours']) . '</p>';
+          echo '<p style="margin:4px 0;"><strong>' . __('Hours:', 'wc-store-pickup') . '</strong> ' . esc_html($pickup_data['hours']) . '</p>';
         }
         echo '</div>';
       }
@@ -1514,11 +1509,6 @@ body.checkout-pickup-mode #billing_phone_field {
   margin: 0;
   color: #6c757d;
   font-size: 0.9em;
-}
-
-/* Hide original shipping method selection when enhanced UI is active */
-body.enhanced-shipping-pickup .woocommerce-shipping-methods {
-  display: none !important;
 }
 
 /* Hide shipping address when in pickup mode */
