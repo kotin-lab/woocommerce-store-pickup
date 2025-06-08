@@ -47,6 +47,7 @@ class WC_Store_Pickup_REST_API
   private function __construct()
   {
     add_action('rest_api_init', array($this, 'register_routes'));
+    add_action('init', array($this, 'init'));
   }
 
   /**
@@ -99,7 +100,11 @@ class WC_Store_Pickup_REST_API
     );
   }
 
-
+  public function init()
+  {
+    add_filter('woocommerce_rest_pre_insert_shop_order_object', array($this, 'validate_custom_fields'), 10, 3);
+    add_action('woocommerce_rest_insert_shop_order_object', array($this, 'save_order_custom_fields'), 10, 3);
+  }
 
   /**
    * Get all store locations
@@ -167,14 +172,6 @@ class WC_Store_Pickup_REST_API
     );
   }
 
-
-
-
-
-
-
-
-
   /**
    * Format location data for API response
    */
@@ -203,8 +200,6 @@ class WC_Store_Pickup_REST_API
     return $formatted;
   }
 
-
-
   /**
    * Get API documentation/schema
    */
@@ -228,5 +223,93 @@ class WC_Store_Pickup_REST_API
         ),
       ),
     );
+  }
+
+  /**
+   * Get pickup locations
+   */
+  public function get_store_locations()
+  {
+    $locations = get_option('wc_store_store_locations', array());
+    return array_filter($locations, function ($location) {
+      return isset($location['enabled']) && $location['enabled'] === true;
+    });
+  }
+
+  /**
+   * Validate custom fields when creating/updating orders via REST API
+   */
+  public function validate_custom_fields($order, $request, $creating)
+  {
+    $delivery_method = $request->get_param('delivery_method');
+    $pickup_location = $request->get_param('pickup_location');
+
+    // Always store delivery method if provided
+    if (!empty($delivery_method)) {
+      $order->update_meta_data('_delivery_method', sanitize_text_field($delivery_method));
+    }
+
+    if ($delivery_method !== 'pickup') {
+      return $order;
+    }
+
+    if (empty($pickup_location)) {
+      throw new WC_REST_Exception(
+        'required_pickup_location',
+        __('Pickup location is required', 'wc-store-pickup'),
+        400
+      );
+    }
+
+    $store_locations = $this->get_store_locations();
+
+    // Validate that the selected pickup location is a valid and enabled store location
+    $valid_location = false;
+    $selected_location_data = null;
+    foreach ($store_locations as $location) {
+      if ($location['id'] === $pickup_location) {
+        $valid_location = true;
+        $selected_location_data = $location;
+        break;
+      }
+    }
+
+    if (!$valid_location) {
+      throw new WC_REST_Exception(
+        'invalid_pickup_location',
+        __('Selected pickup location is not available or invalid', 'wc-store-pickup'),
+        400
+      );
+    }
+
+    // Store pickup location data to order
+    $order->update_meta_data('_pickup_location_id', sanitize_text_field($pickup_location));
+    $order->update_meta_data('_pickup_location_data', $selected_location_data);
+    $order->update_meta_data('_is_pickup_order', 'yes');
+
+    return $order;
+  }
+
+  /**
+   * Save order custom fields after order is created via REST API
+   */
+  public function save_order_custom_fields($order, $request, $creating)
+  {
+    $delivery_method = $request->get_param('delivery_method');
+    $pickup_location = $request->get_param('pickup_location');
+
+    // Add order note for pickup orders
+    if ($delivery_method === 'pickup' && !empty($pickup_location)) {
+      $pickup_location_data = $order->get_meta('_pickup_location_data');
+      if ($pickup_location_data && isset($pickup_location_data['name'])) {
+        $order->add_order_note(
+          sprintf(
+            __('Order created via REST API - Customer selected pickup at: %s - %s', 'wc-store-pickup'),
+            $pickup_location_data['name'],
+            $pickup_location_data['address'] ?? ''
+          )
+        );
+      }
+    }
   }
 }
