@@ -47,17 +47,17 @@ function wc_store_pickup_check_dependencies()
 function wc_store_pickup_woocommerce_missing_notice()
 {
 ?>
-<div class="notice notice-error">
-  <p>
-    <strong><?php _e('WooCommerce Store Pickup', 'wc-store-pickup'); ?></strong>
-    <?php _e('requires WooCommerce to be installed and activated.', 'wc-store-pickup'); ?>
-    <a href="<?php echo admin_url('plugin-install.php?s=woocommerce&tab=search&type=term'); ?>"
-      class="button button-primary">
-      <?php _e('Install WooCommerce', 'wc-store-pickup'); ?>
-    </a>
-  </p>
-</div>
-<?php
+  <div class="notice notice-error">
+    <p>
+      <strong><?php _e('WooCommerce Store Pickup', 'wc-store-pickup'); ?></strong>
+      <?php _e('requires WooCommerce to be installed and activated.', 'wc-store-pickup'); ?>
+      <a href="<?php echo admin_url('plugin-install.php?s=woocommerce&tab=search&type=term'); ?>"
+        class="button button-primary">
+        <?php _e('Install WooCommerce', 'wc-store-pickup'); ?>
+      </a>
+    </p>
+  </div>
+  <?php
 }
 
 /**
@@ -186,16 +186,16 @@ class WC_Store_Pickup
   public function woocommerce_version_notice()
   {
   ?>
-<div class="notice notice-error">
-  <p>
-    <strong><?php _e('WooCommerce Store Pickup', 'wc-store-pickup'); ?></strong>
-    <?php printf(__('requires WooCommerce version 3.0.0 or higher. You are running version %s.', 'wc-store-pickup'), WC()->version); ?>
-    <a href="<?php echo admin_url('update-core.php'); ?>" class="button button-primary">
-      <?php _e('Update WooCommerce', 'wc-store-pickup'); ?>
-    </a>
-  </p>
-</div>
-<?php
+    <div class="notice notice-error">
+      <p>
+        <strong><?php _e('WooCommerce Store Pickup', 'wc-store-pickup'); ?></strong>
+        <?php printf(__('requires WooCommerce version 3.0.0 or higher. You are running version %s.', 'wc-store-pickup'), WC()->version); ?>
+        <a href="<?php echo admin_url('update-core.php'); ?>" class="button button-primary">
+          <?php _e('Update WooCommerce', 'wc-store-pickup'); ?>
+        </a>
+      </p>
+    </div>
+  <?php
   }
 
   /**
@@ -525,101 +525,101 @@ class WC_Store_Pickup
     $locations = get_option('wc_store_store_locations', array());
     $settings = get_option('wc_store_pickup_settings', array());
   ?>
-<div class="wrap">
-  <h1><?php echo esc_html(get_admin_page_title()); ?></h1>
+    <div class="wrap">
+      <h1><?php echo esc_html(get_admin_page_title()); ?></h1>
 
-  <form method="post" action="">
-    <?php wp_nonce_field('wc_store_pickup_save'); ?>
+      <form method="post" action="">
+        <?php wp_nonce_field('wc_store_pickup_save'); ?>
 
-    <!-- Settings Section -->
-    <div class="pickup-settings-section">
-      <h2><?php _e('General Settings', 'wc-store-pickup'); ?></h2>
-      <table class="form-table">
-        <tr>
-          <th scope="row"><?php _e('Enable Store Pickup', 'wc-store-pickup'); ?></th>
-          <td>
-            <input type="checkbox" name="settings[enabled]" value="yes"
-              <?php checked($settings['enabled'] ?? 'yes', 'yes'); ?> />
-            <label><?php _e('Enable store pickup option', 'wc-store-pickup'); ?></label>
-          </td>
-        </tr>
-        <tr>
-          <th scope="row"><?php _e('Pickup Method Title', 'wc-store-pickup'); ?></th>
-          <td>
-            <input type="text" name="settings[title]"
-              value="<?php echo esc_attr($settings['title'] ?? 'Store Pickup'); ?>" class="regular-text" />
-          </td>
-        </tr>
-        <tr>
-          <th scope="row"><?php _e('Pickup Cost', 'wc-store-pickup'); ?></th>
-          <td>
-            <input type="number" name="settings[cost]" value="<?php echo esc_attr($settings['cost'] ?? '0'); ?>"
-              step="0.01" min="0" class="small-text" />
-            <span class="description"><?php _e('Set to 0 for free pickup', 'wc-store-pickup'); ?></span>
-          </td>
-        </tr>
-      </table>
-    </div>
-
-    <!-- Locations Section -->
-    <div class="pickup-locations-section">
-      <h2><?php _e('Pickup Locations', 'wc-store-pickup'); ?></h2>
-      <div id="pickup-locations-container">
-        <?php foreach ($locations as $index => $location): ?>
-        <div class="pickup-location-item">
-          <div class="location-header">
-            <h3><?php echo sprintf(__('Location %d', 'wc-store-pickup'), $index + 1); ?></h3>
-            <label class="location-toggle">
-              <input type="checkbox" name="locations[<?php echo $index; ?>][enabled]" value="1"
-                <?php checked($location['enabled'] ?? true, true); ?> />
-              <?php _e('Enabled', 'wc-store-pickup'); ?>
-            </label>
-          </div>
+        <!-- Settings Section -->
+        <div class="pickup-settings-section">
+          <h2><?php _e('General Settings', 'wc-store-pickup'); ?></h2>
           <table class="form-table">
             <tr>
-              <th><label><?php _e('Store Name', 'wc-store-pickup'); ?></label></th>
-              <td><input type="text" name="locations[<?php echo $index; ?>][name]"
-                  value="<?php echo esc_attr($location['name'] ?? ''); ?>" class="regular-text" required /></td>
+              <th scope="row"><?php _e('Enable Store Pickup', 'wc-store-pickup'); ?></th>
+              <td>
+                <input type="checkbox" name="settings[enabled]" value="yes"
+                  <?php checked($settings['enabled'] ?? 'yes', 'yes'); ?> />
+                <label><?php _e('Enable store pickup option', 'wc-store-pickup'); ?></label>
+              </td>
             </tr>
             <tr>
-              <th><label><?php _e('Address', 'wc-store-pickup'); ?></label></th>
-              <td><textarea name="locations[<?php echo $index; ?>][address]" class="large-text" rows="3"
-                  required><?php echo esc_textarea($location['address'] ?? ''); ?></textarea></td>
+              <th scope="row"><?php _e('Pickup Method Title', 'wc-store-pickup'); ?></th>
+              <td>
+                <input type="text" name="settings[title]"
+                  value="<?php echo esc_attr($settings['title'] ?? 'Store Pickup'); ?>" class="regular-text" />
+              </td>
             </tr>
             <tr>
-              <th><label><?php _e('Phone', 'wc-store-pickup'); ?></label></th>
-              <td><input type="text" name="locations[<?php echo $index; ?>][phone]"
-                  value="<?php echo esc_attr($location['phone'] ?? ''); ?>" class="regular-text" /></td>
-            </tr>
-            <tr>
-              <th><label><?php _e('Business Hours', 'wc-store-pickup'); ?></label></th>
-              <td><textarea name="locations[<?php echo $index; ?>][hours]" class="large-text"
-                  rows="2"><?php echo esc_textarea($location['hours'] ?? ''); ?></textarea></td>
+              <th scope="row"><?php _e('Pickup Cost', 'wc-store-pickup'); ?></th>
+              <td>
+                <input type="number" name="settings[cost]" value="<?php echo esc_attr($settings['cost'] ?? '0'); ?>"
+                  step="0.01" min="0" class="small-text" />
+                <span class="description"><?php _e('Set to 0 for free pickup', 'wc-store-pickup'); ?></span>
+              </td>
             </tr>
           </table>
-          <input type="hidden" name="locations[<?php echo $index; ?>][id]"
-            value="<?php echo esc_attr($location['id'] ?? ''); ?>" />
-          <button type="button"
-            class="button remove-location"><?php _e('Remove Location', 'wc-store-pickup'); ?></button>
         </div>
-        <?php endforeach; ?>
-      </div>
 
-      <button type="button" id="add-location"
-        class="button"><?php _e('Add New Location', 'wc-store-pickup'); ?></button>
+        <!-- Locations Section -->
+        <div class="pickup-locations-section">
+          <h2><?php _e('Pickup Locations', 'wc-store-pickup'); ?></h2>
+          <div id="pickup-locations-container">
+            <?php foreach ($locations as $index => $location): ?>
+              <div class="pickup-location-item">
+                <div class="location-header">
+                  <h3><?php echo sprintf(__('Location %d', 'wc-store-pickup'), $index + 1); ?></h3>
+                  <label class="location-toggle">
+                    <input type="checkbox" name="locations[<?php echo $index; ?>][enabled]" value="1"
+                      <?php checked($location['enabled'] ?? true, true); ?> />
+                    <?php _e('Enabled', 'wc-store-pickup'); ?>
+                  </label>
+                </div>
+                <table class="form-table">
+                  <tr>
+                    <th><label><?php _e('Store Name', 'wc-store-pickup'); ?></label></th>
+                    <td><input type="text" name="locations[<?php echo $index; ?>][name]"
+                        value="<?php echo esc_attr($location['name'] ?? ''); ?>" class="regular-text" required /></td>
+                  </tr>
+                  <tr>
+                    <th><label><?php _e('Address', 'wc-store-pickup'); ?></label></th>
+                    <td><textarea name="locations[<?php echo $index; ?>][address]" class="large-text" rows="3"
+                        required><?php echo esc_textarea($location['address'] ?? ''); ?></textarea></td>
+                  </tr>
+                  <tr>
+                    <th><label><?php _e('Phone', 'wc-store-pickup'); ?></label></th>
+                    <td><input type="text" name="locations[<?php echo $index; ?>][phone]"
+                        value="<?php echo esc_attr($location['phone'] ?? ''); ?>" class="regular-text" /></td>
+                  </tr>
+                  <tr>
+                    <th><label><?php _e('Business Hours', 'wc-store-pickup'); ?></label></th>
+                    <td><textarea name="locations[<?php echo $index; ?>][hours]" class="large-text"
+                        rows="2"><?php echo esc_textarea($location['hours'] ?? ''); ?></textarea></td>
+                  </tr>
+                </table>
+                <input type="hidden" name="locations[<?php echo $index; ?>][id]"
+                  value="<?php echo esc_attr($location['id'] ?? ''); ?>" />
+                <button type="button"
+                  class="button remove-location"><?php _e('Remove Location', 'wc-store-pickup'); ?></button>
+              </div>
+            <?php endforeach; ?>
+          </div>
+
+          <button type="button" id="add-location"
+            class="button"><?php _e('Add New Location', 'wc-store-pickup'); ?></button>
+        </div>
+
+        <br>
+        <?php submit_button(__('Save All Settings', 'wc-store-pickup'), 'primary', 'save_locations'); ?>
+      </form>
     </div>
 
-    <br>
-    <?php submit_button(__('Save All Settings', 'wc-store-pickup'), 'primary', 'save_locations'); ?>
-  </form>
-</div>
+    <script>
+      jQuery(document).ready(function($) {
+        var locationIndex = <?php echo count($locations); ?>;
 
-<script>
-jQuery(document).ready(function($) {
-  var locationIndex = <?php echo count($locations); ?>;
-
-  $('#add-location').click(function() {
-    var template = `
+        $('#add-location').click(function() {
+          var template = `
                     <div class="pickup-location-item">
                         <div class="location-header">
                             <h3><?php _e('New Location', 'wc-store-pickup'); ?></h3>
@@ -649,18 +649,18 @@ jQuery(document).ready(function($) {
                         <input type="hidden" name="locations[${locationIndex}][id]" value="location_${locationIndex}_${Date.now()}" />
                         <button type="button" class="button remove-location"><?php _e('Remove Location', 'wc-store-pickup'); ?></button>
                     </div>`;
-    $('#pickup-locations-container').append(template);
-    locationIndex++;
-  });
+          $('#pickup-locations-container').append(template);
+          locationIndex++;
+        });
 
-  $(document).on('click', '.remove-location', function() {
-    if (confirm('<?php _e('Are you sure you want to remove this location?', 'wc-store-pickup'); ?>')) {
-      $(this).closest('.pickup-location-item').remove();
-    }
-  });
-});
-</script>
-<?php
+        $(document).on('click', '.remove-location', function() {
+          if (confirm('<?php _e('Are you sure you want to remove this location?', 'wc-store-pickup'); ?>')) {
+            $(this).closest('.pickup-location-item').remove();
+          }
+        });
+      });
+    </script>
+  <?php
   }
 
   /**
@@ -719,554 +719,554 @@ jQuery(document).ready(function($) {
       return;
     }
   ?>
-<script type="text/javascript">
-jQuery(document).ready(function($) {
-  // Check if enhanced checkout is active (from child theme)
-  if (typeof wc_enhanced_checkout !== 'undefined') {
-    // Enhanced checkout is active, disable this plugin's JS to prevent conflicts
+    <script type="text/javascript">
+      jQuery(document).ready(function($) {
+        // Check if enhanced checkout is active (from child theme)
+        if (typeof wc_enhanced_checkout !== 'undefined') {
+          // Enhanced checkout is active, disable this plugin's JS to prevent conflicts
 
-    return; // Ensure this plugin's JS doesn't run if enhanced-checkout.js is active
-  }
-
-  var isUpdating = false; // Flag to prevent infinite loops
-  var hasEnhancedUI = $('#shipping-pickup-choice-section').length > 0;
-
-  function initializeCheckoutFlow() {
-    if (isUpdating) return; // Prevent initialization during updates
-
-    if (hasEnhancedUI) {
-      initializeEnhancedUI();
-    } else {
-      toggleShippingPickupDisplay();
-    }
-    validatePickupSelection();
-  }
-
-  function initializeEnhancedUI() {
-    $('body').addClass('enhanced-shipping-pickup');
-
-    // Handle enhanced delivery method selection
-    $('input[name="delivery_method"]').change(function() {
-      var selectedMethod = $(this).val();
-      handleDeliveryMethodChange(selectedMethod);
-    });
-
-    // Set initial state based on current selection
-    var initialMethod = $('input[name="delivery_method"]:checked').val() || 'shipping';
-    handleDeliveryMethodChange(initialMethod);
-  }
-
-  function handleDeliveryMethodChange(method) {
-    if (method === 'pickup') {
-      // Select store pickup shipping method
-      selectStorePickupShippingMethod();
-      $('.woocommerce-shipping-fields').slideUp(300);
-      $('#pickup-locations-section').slideDown(300);
-      $('input[name="pickup_location"]').prop('required', true);
-      $('body').addClass('checkout-pickup-mode');
-
-      // Update billing section title for pickup
-      updateBillingTitle('pickup');
-
-      // Hide billing address fields (except email and phone)
-      hideBillingAddressFields();
-
-      // Auto-select first pickup location if none is selected
-      if (!$('input[name="pickup_location"]:checked').length) {
-        $('input[name="pickup_location"]:first').prop('checked', true);
-
-      }
-
-      // Select store pickup shipping method
-      selectStorePickupShippingMethod();
-
-      // Trigger checkout update to sync with WooCommerce
-      $('body').trigger('update_checkout');
-    } else {
-      // Select first non-pickup shipping method
-      selectRegularShippingMethod();
-      $('.woocommerce-shipping-fields').slideDown(300);
-      $('#pickup-locations-section').slideUp(300);
-      $('input[name="pickup_location"]').prop('required', false);
-      $('input[name="pickup_location"]').prop('checked', false);
-      $('body').removeClass('checkout-pickup-mode');
-
-      // Restore billing section title for shipping
-      updateBillingTitle('shipping');
-
-      // Show billing address fields
-      showBillingAddressFields();
-
-      // Trigger checkout update to sync with WooCommerce
-      $('body').trigger('update_checkout');
-    }
-  }
-
-  function selectStorePickupShippingMethod() {
-    // Find and select store pickup method
-    var pickupMethod = $(
-      'input[name^="shipping_method"][value*="store_pickup"], input[name^="shipping_method"][value*="local_pickup"]'
-    ).first();
-    if (pickupMethod.length) {
-      pickupMethod.prop('checked', true);
-      // Trigger change event to ensure WooCommerce updates
-      pickupMethod.trigger('change');
-      return true;
-    }
-    return false;
-  }
-
-  function selectRegularShippingMethod() {
-    // Find and select first non-pickup method
-    var regularMethod = $('input[name^="shipping_method"]').filter(function() {
-      var value = $(this).val();
-      return value && !value.includes('store_pickup') && !value.includes('local_pickup');
-    }).first();
-
-    if (regularMethod.length) {
-      regularMethod.prop('checked', true);
-      // Trigger change event to ensure WooCommerce updates
-      regularMethod.trigger('change');
-      return true;
-    }
-    return false;
-  }
-
-  function toggleShippingPickupDisplay() {
-    var selectedMethod = $('input[name^="shipping_method"]:checked').val();
-    var isLocalPickup = selectedMethod && (selectedMethod.includes('local_pickup') || selectedMethod.includes(
-      'store_pickup'));
-
-    if (isLocalPickup) {
-      $('.woocommerce-shipping-fields').slideUp(300);
-      $('#pickup-locations-section').slideDown(300);
-      $('input[name="pickup_location"]').prop('required', true);
-      $('body').addClass('checkout-pickup-mode');
-
-      // Auto-select first pickup location if none is selected
-      if (!$('input[name="pickup_location"]:checked').length) {
-        $('input[name="pickup_location"]:first').prop('checked', true);
-
-      }
-
-      // Update billing section title for pickup
-      updateBillingTitle('pickup');
-
-      // Hide billing address fields (except email and phone)
-      hideBillingAddressFields();
-
-      // Update enhanced UI if present
-      if (hasEnhancedUI) {
-        $('input[name="delivery_method"][value="pickup"]').prop('checked', true);
-      }
-    } else {
-      $('.woocommerce-shipping-fields').slideDown(300);
-      $('#pickup-locations-section').slideUp(300);
-      $('input[name="pickup_location"]').prop('required', false);
-      $('input[name="pickup_location"]').prop('checked', false);
-      $('body').removeClass('checkout-pickup-mode');
-
-      // Restore billing section title for shipping
-      updateBillingTitle('shipping');
-
-      // Show billing address fields
-      showBillingAddressFields();
-
-      // Update enhanced UI if present
-      if (hasEnhancedUI) {
-        $('input[name="delivery_method"][value="shipping"]').prop('checked', true);
-      }
-    }
-  }
-
-  function updateBillingTitle(mode) {
-    var billingTitle = $('.woocommerce-billing-fields h3');
-
-    if (billingTitle.length) {
-      // Store original title if not already stored
-      if (!billingTitle.data('original-title')) {
-        billingTitle.data('original-title', billingTitle.text());
-      }
-
-      if (mode === 'pickup') {
-        billingTitle.text('<?php _e('Billing details', 'wc-store-pickup'); ?>');
-      } else {
-        // Restore original title (usually "Billing & Shipping" or "Billing details")
-        var originalTitle = billingTitle.data('original-title');
-        if (originalTitle) {
-          billingTitle.text(originalTitle);
-        }
-      }
-    }
-  }
-
-  function hideBillingAddressFields() {
-    // Define billing address fields to hide (keep email and phone visible)
-    var fieldsToHide = [
-      'billing_first_name',
-      'billing_last_name',
-      'billing_company',
-      'billing_address_1',
-      'billing_address_2',
-      'billing_city',
-      'billing_postcode',
-      'billing_country',
-      'billing_state',
-      'highway_gate', // Main highway gate field name
-      'highway_gate_field', // Alternative field name
-      'billing_highway_gate' // Another possible variation
-    ];
-
-
-
-    fieldsToHide.forEach(function(fieldName) {
-      var field = $('#' + fieldName + '_field');
-      if (field.length) {
-
-        // Store original required state
-        var input = field.find('input, select, textarea');
-        if (input.length && input.prop('required')) {
-
-          input.attr('data-original-required', 'true');
-          input.prop('required', false);
+          return; // Ensure this plugin's JS doesn't run if enhanced-checkout.js is active
         }
 
-        field.slideUp(300);
-      } else {
+        var isUpdating = false; // Flag to prevent infinite loops
+        var hasEnhancedUI = $('#shipping-pickup-choice-section').length > 0;
 
-      }
-    });
+        function initializeCheckoutFlow() {
+          if (isUpdating) return; // Prevent initialization during updates
 
-    // Also check for any other required fields that might be hidden
-    $('.woocommerce-billing-fields .form-row:hidden').each(function() {
-      var hiddenField = $(this);
-      var input = hiddenField.find('input[required], select[required], textarea[required]');
-      if (input.length) {
+          if (hasEnhancedUI) {
+            initializeEnhancedUI();
+          } else {
+            toggleShippingPickupDisplay();
+          }
+          validatePickupSelection();
+        }
 
-        input.each(function() {
-          var $this = $(this);
-          if ($this.prop('required')) {
-            $this.attr('data-original-required', 'true');
-            $this.prop('required', false);
+        function initializeEnhancedUI() {
+          $('body').addClass('enhanced-shipping-pickup');
+
+          // Handle enhanced delivery method selection
+          $('input[name="delivery_method"]').change(function() {
+            var selectedMethod = $(this).val();
+            handleDeliveryMethodChange(selectedMethod);
+          });
+
+          // Set initial state based on current selection
+          var initialMethod = $('input[name="delivery_method"]:checked').val() || 'shipping';
+          handleDeliveryMethodChange(initialMethod);
+        }
+
+        function handleDeliveryMethodChange(method) {
+          if (method === 'pickup') {
+            // Select store pickup shipping method
+            selectStorePickupShippingMethod();
+            $('.woocommerce-shipping-fields').slideUp(300);
+            $('#pickup-locations-section').slideDown(300);
+            $('input[name="pickup_location"]').prop('required', true);
+            $('body').addClass('checkout-pickup-mode');
+
+            // Update billing section title for pickup
+            updateBillingTitle('pickup');
+
+            // Hide billing address fields (except email and phone)
+            hideBillingAddressFields();
+
+            // Auto-select first pickup location if none is selected
+            if (!$('input[name="pickup_location"]:checked').length) {
+              $('input[name="pickup_location"]:first').prop('checked', true);
+
+            }
+
+            // Select store pickup shipping method
+            selectStorePickupShippingMethod();
+
+            // Trigger checkout update to sync with WooCommerce
+            $('body').trigger('update_checkout');
+          } else {
+            // Select first non-pickup shipping method
+            selectRegularShippingMethod();
+            $('.woocommerce-shipping-fields').slideDown(300);
+            $('#pickup-locations-section').slideUp(300);
+            $('input[name="pickup_location"]').prop('required', false);
+            $('input[name="pickup_location"]').prop('checked', false);
+            $('body').removeClass('checkout-pickup-mode');
+
+            // Restore billing section title for shipping
+            updateBillingTitle('shipping');
+
+            // Show billing address fields
+            showBillingAddressFields();
+
+            // Trigger checkout update to sync with WooCommerce
+            $('body').trigger('update_checkout');
+          }
+        }
+
+        function selectStorePickupShippingMethod() {
+          // Find and select store pickup method
+          var pickupMethod = $(
+            'input[name^="shipping_method"][value*="store_pickup"], input[name^="shipping_method"][value*="local_pickup"]'
+          ).first();
+          if (pickupMethod.length) {
+            pickupMethod.prop('checked', true);
+            // Trigger change event to ensure WooCommerce updates
+            pickupMethod.trigger('change');
+            return true;
+          }
+          return false;
+        }
+
+        function selectRegularShippingMethod() {
+          // Find and select first non-pickup method
+          var regularMethod = $('input[name^="shipping_method"]').filter(function() {
+            var value = $(this).val();
+            return value && !value.includes('store_pickup') && !value.includes('local_pickup');
+          }).first();
+
+          if (regularMethod.length) {
+            regularMethod.prop('checked', true);
+            // Trigger change event to ensure WooCommerce updates
+            regularMethod.trigger('change');
+            return true;
+          }
+          return false;
+        }
+
+        function toggleShippingPickupDisplay() {
+          var selectedMethod = $('input[name^="shipping_method"]:checked').val();
+          var isLocalPickup = selectedMethod && (selectedMethod.includes('local_pickup') || selectedMethod.includes(
+            'store_pickup'));
+
+          if (isLocalPickup) {
+            $('.woocommerce-shipping-fields').slideUp(300);
+            $('#pickup-locations-section').slideDown(300);
+            $('input[name="pickup_location"]').prop('required', true);
+            $('body').addClass('checkout-pickup-mode');
+
+            // Auto-select first pickup location if none is selected
+            if (!$('input[name="pickup_location"]:checked').length) {
+              $('input[name="pickup_location"]:first').prop('checked', true);
+
+            }
+
+            // Update billing section title for pickup
+            updateBillingTitle('pickup');
+
+            // Hide billing address fields (except email and phone)
+            hideBillingAddressFields();
+
+            // Update enhanced UI if present
+            if (hasEnhancedUI) {
+              $('input[name="delivery_method"][value="pickup"]').prop('checked', true);
+            }
+          } else {
+            $('.woocommerce-shipping-fields').slideDown(300);
+            $('#pickup-locations-section').slideUp(300);
+            $('input[name="pickup_location"]').prop('required', false);
+            $('input[name="pickup_location"]').prop('checked', false);
+            $('body').removeClass('checkout-pickup-mode');
+
+            // Restore billing section title for shipping
+            updateBillingTitle('shipping');
+
+            // Show billing address fields
+            showBillingAddressFields();
+
+            // Update enhanced UI if present
+            if (hasEnhancedUI) {
+              $('input[name="delivery_method"][value="shipping"]').prop('checked', true);
+            }
+          }
+        }
+
+        function updateBillingTitle(mode) {
+          var billingTitle = $('.woocommerce-billing-fields h3');
+
+          if (billingTitle.length) {
+            // Store original title if not already stored
+            if (!billingTitle.data('original-title')) {
+              billingTitle.data('original-title', billingTitle.text());
+            }
+
+            if (mode === 'pickup') {
+              billingTitle.text('<?php _e('Billing details', 'wc-store-pickup'); ?>');
+            } else {
+              // Restore original title (usually "Billing & Shipping" or "Billing details")
+              var originalTitle = billingTitle.data('original-title');
+              if (originalTitle) {
+                billingTitle.text(originalTitle);
+              }
+            }
+          }
+        }
+
+        function hideBillingAddressFields() {
+          // Define billing address fields to hide (keep email and phone visible)
+          var fieldsToHide = [
+            'billing_first_name',
+            'billing_last_name',
+            'billing_company',
+            'billing_address_1',
+            'billing_address_2',
+            'billing_city',
+            'billing_postcode',
+            'billing_country',
+            'billing_state',
+            'highway_gate', // Main highway gate field name
+            'highway_gate_field', // Alternative field name
+            'billing_highway_gate' // Another possible variation
+          ];
+
+
+
+          fieldsToHide.forEach(function(fieldName) {
+            var field = $('#' + fieldName + '_field');
+            if (field.length) {
+
+              // Store original required state
+              var input = field.find('input, select, textarea');
+              if (input.length && input.prop('required')) {
+
+                input.attr('data-original-required', 'true');
+                input.prop('required', false);
+              }
+
+              field.slideUp(300);
+            } else {
+
+            }
+          });
+
+          // Also check for any other required fields that might be hidden
+          $('.woocommerce-billing-fields .form-row:hidden').each(function() {
+            var hiddenField = $(this);
+            var input = hiddenField.find('input[required], select[required], textarea[required]');
+            if (input.length) {
+
+              input.each(function() {
+                var $this = $(this);
+                if ($this.prop('required')) {
+                  $this.attr('data-original-required', 'true');
+                  $this.prop('required', false);
+                }
+              });
+            }
+          });
+        }
+
+        function showBillingAddressFields() {
+
+
+          // Define billing address fields to show
+          var fieldsToShow = [
+            'billing_first_name',
+            'billing_last_name',
+            'billing_company',
+            'billing_address_1',
+            'billing_address_2',
+            'billing_city',
+            'billing_postcode',
+            'billing_country',
+            'billing_state',
+            'highway_gate', // Main highway gate field name
+            'highway_gate_field',
+            'billing_highway_gate'
+          ];
+
+          fieldsToShow.forEach(function(fieldName) {
+            var field = $('#' + fieldName + '_field');
+            if (field.length) {
+
+              // Restore original required state
+              var input = field.find('input, select, textarea');
+              if (input.length && input.attr('data-original-required') === 'true') {
+
+                input.prop('required', true);
+                input.removeAttr('data-original-required');
+              }
+
+              field.slideDown(300);
+            }
+          });
+        }
+
+        function validatePickupSelection() {
+          var selectedMethod = $('input[name^="shipping_method"]:checked').val();
+          var deliveryMethod = $('input[name="delivery_method"]:checked').val();
+          var isLocalPickup = (selectedMethod && (selectedMethod.includes('local_pickup') || selectedMethod.includes(
+            'store_pickup'))) || deliveryMethod === 'pickup';
+          var pickupLocation = $('input[name="pickup_location"]:checked').val();
+
+          $('.pickup-validation-error').remove();
+
+          if (isLocalPickup && !pickupLocation) {
+            // Auto-select first location if available
+            var firstLocation = $('input[name="pickup_location"]:first');
+            if (firstLocation.length) {
+              firstLocation.prop('checked', true);
+              return true;
+            }
+
+            $('#pickup-locations-section').append(
+              '<div class="pickup-validation-error woocommerce-error" style="margin-top: 10px;">Please select a pickup location.</div>'
+            );
+            return false;
+          }
+          return true;
+        }
+
+        // Enhanced delivery method change handlers
+        $(document).on('change', 'input[name="delivery_method"]', function() {
+          if (!isUpdating) {
+            var selectedMethod = $(this).val();
+            handleDeliveryMethodChange(selectedMethod);
           }
         });
-      }
-    });
-  }
 
-  function showBillingAddressFields() {
+        // Event handlers
+        $(document.body).on('change', 'input[name^="shipping_method"]', function() {
+          if (!isUpdating) {
+            toggleShippingPickupDisplay();
+          }
+        });
 
-
-    // Define billing address fields to show
-    var fieldsToShow = [
-      'billing_first_name',
-      'billing_last_name',
-      'billing_company',
-      'billing_address_1',
-      'billing_address_2',
-      'billing_city',
-      'billing_postcode',
-      'billing_country',
-      'billing_state',
-      'highway_gate', // Main highway gate field name
-      'highway_gate_field',
-      'billing_highway_gate'
-    ];
-
-    fieldsToShow.forEach(function(fieldName) {
-      var field = $('#' + fieldName + '_field');
-      if (field.length) {
-
-        // Restore original required state
-        var input = field.find('input, select, textarea');
-        if (input.length && input.attr('data-original-required') === 'true') {
-
-          input.prop('required', true);
-          input.removeAttr('data-original-required');
-        }
-
-        field.slideDown(300);
-      }
-    });
-  }
-
-  function validatePickupSelection() {
-    var selectedMethod = $('input[name^="shipping_method"]:checked').val();
-    var deliveryMethod = $('input[name="delivery_method"]:checked').val();
-    var isLocalPickup = (selectedMethod && (selectedMethod.includes('local_pickup') || selectedMethod.includes(
-      'store_pickup'))) || deliveryMethod === 'pickup';
-    var pickupLocation = $('input[name="pickup_location"]:checked').val();
-
-    $('.pickup-validation-error').remove();
-
-    if (isLocalPickup && !pickupLocation) {
-      // Auto-select first location if available
-      var firstLocation = $('input[name="pickup_location"]:first');
-      if (firstLocation.length) {
-        firstLocation.prop('checked', true);
-        return true;
-      }
-
-      $('#pickup-locations-section').append(
-        '<div class="pickup-validation-error woocommerce-error" style="margin-top: 10px;">Please select a pickup location.</div>'
-      );
-      return false;
-    }
-    return true;
-  }
-
-  // Enhanced delivery method change handlers
-  $(document).on('change', 'input[name="delivery_method"]', function() {
-    if (!isUpdating) {
-      var selectedMethod = $(this).val();
-      handleDeliveryMethodChange(selectedMethod);
-    }
-  });
-
-  // Event handlers
-  $(document.body).on('change', 'input[name^="shipping_method"]', function() {
-    if (!isUpdating) {
-      toggleShippingPickupDisplay();
-    }
-  });
-
-  $(document.body).on('change', 'input[name="pickup_location"]', function() {
-    validatePickupSelection();
-  }); // Simplified form submission handler - single point of control
-  $(document.body).on('checkout_place_order', function(e) {
+        $(document.body).on('change', 'input[name="pickup_location"]', function() {
+          validatePickupSelection();
+        }); // Simplified form submission handler - single point of control
+        $(document.body).on('checkout_place_order', function(e) {
 
 
-    var deliveryMethod = $('input[name="delivery_method"]:checked').val();
-    var selectedMethod = $('input[name^="shipping_method"]:checked').val();
-    var isPickup = deliveryMethod === 'pickup' || (selectedMethod && (selectedMethod.includes('local_pickup') ||
-      selectedMethod.includes('store_pickup')));
+          var deliveryMethod = $('input[name="delivery_method"]:checked').val();
+          var selectedMethod = $('input[name^="shipping_method"]:checked').val();
+          var isPickup = deliveryMethod === 'pickup' || (selectedMethod && (selectedMethod.includes('local_pickup') ||
+            selectedMethod.includes('store_pickup')));
 
-    if (isPickup) {
+          if (isPickup) {
 
 
-      // Remove required attribute from all hidden billing fields
-      $('.woocommerce-billing-fields .form-row:hidden input[required]').each(function() {
+            // Remove required attribute from all hidden billing fields
+            $('.woocommerce-billing-fields .form-row:hidden input[required]').each(function() {
 
-        $(this).prop('required', false);
+              $(this).prop('required', false);
+            });
+
+            // Specifically handle highway gate field variations
+            $('input[name*="highway_gate"], input[id*="highway_gate"]').each(function() {
+              var $field = $(this);
+              if ($field.closest('.form-row').is(':hidden') || !$field.is(':visible')) {
+
+                $field.prop('required', false);
+              }
+            });
+
+            var pickupLocation = $('input[name="pickup_location"]:checked').val();
+
+            if (!pickupLocation) {
+              // Auto-select first available location silently
+              var firstLocation = $('input[name="pickup_location"]:first');
+              if (firstLocation.length) {
+
+                firstLocation.prop('checked', true);
+              }
+            }
+          }
+
+          // Always allow submission - let server-side handle validation
+
+          return true;
+        });
+
+        $(document.body).on('updated_checkout', function() {
+          isUpdating = true;
+          hasEnhancedUI = $('#shipping-pickup-choice-section').length > 0; // Recheck after update
+
+          // Re-initialize after checkout update
+          initializeCheckoutFlow();
+
+          // Ensure pickup locations are shown if pickup method is selected
+          setTimeout(function() {
+            var selectedMethod = $('input[name^="shipping_method"]:checked').val();
+            var deliveryMethod = $('input[name="delivery_method"]:checked').val();
+
+            if ((selectedMethod && (selectedMethod.includes('local_pickup') || selectedMethod.includes(
+                'store_pickup'))) ||
+              deliveryMethod === 'pickup') {
+              $('#pickup-locations-section').show();
+              // Auto-select first location if none selected
+              if (!$('input[name="pickup_location"]:checked').length) {
+                $('input[name="pickup_location"]:first').prop('checked', true);
+              }
+            }
+
+            isUpdating = false;
+          }, 100);
+        });
+
+        initializeCheckoutFlow();
       });
+    </script>
 
-      // Specifically handle highway gate field variations
-      $('input[name*="highway_gate"], input[id*="highway_gate"]').each(function() {
-        var $field = $(this);
-        if ($field.closest('.form-row').is(':hidden') || !$field.is(':visible')) {
-
-          $field.prop('required', false);
-        }
-      });
-
-      var pickupLocation = $('input[name="pickup_location"]:checked').val();
-
-      if (!pickupLocation) {
-        // Auto-select first available location silently
-        var firstLocation = $('input[name="pickup_location"]:first');
-        if (firstLocation.length) {
-
-          firstLocation.prop('checked', true);
-        }
+    <style>
+      #pickup-locations-section {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        display: none;
       }
-    }
 
-    // Always allow submission - let server-side handle validation
+      #pickup-locations-section h3 {
+        margin-top: 0;
+        color: #495057;
+        font-size: 1.2em;
+      }
 
-    return true;
-  });
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
 
-  $(document.body).on('updated_checkout', function() {
-    isUpdating = true;
-    hasEnhancedUI = $('#shipping-pickup-choice-section').length > 0; // Recheck after update
-
-    // Re-initialize after checkout update
-    initializeCheckoutFlow();
-
-    // Ensure pickup locations are shown if pickup method is selected
-    setTimeout(function() {
-      var selectedMethod = $('input[name^="shipping_method"]:checked').val();
-      var deliveryMethod = $('input[name="delivery_method"]:checked').val();
-
-      if ((selectedMethod && (selectedMethod.includes('local_pickup') || selectedMethod.includes(
-          'store_pickup'))) ||
-        deliveryMethod === 'pickup') {
-        $('#pickup-locations-section').show();
-        // Auto-select first location if none selected
-        if (!$('input[name="pickup_location"]:checked').length) {
-          $('input[name="pickup_location"]:first').prop('checked', true);
+        to {
+          opacity: 1;
+          transform: translateY(0);
         }
       }
 
-      isUpdating = false;
-    }, 100);
-  });
+      .woocommerce-shipping-pickup-choice {
+        background: #f8f9fa;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 25px;
+        margin: 20px 0;
+      }
 
-  initializeCheckoutFlow();
-});
-</script>
+      .woocommerce-shipping-pickup-choice h3 {
+        margin-top: 0;
+        margin-bottom: 20px;
+        color: #2c3e50;
+        font-size: 1.3em;
+        text-align: center;
+      }
 
-<style>
-#pickup-locations-section {
-  background: #f8f9fa;
-  border: 1px solid #e9ecef;
-  border-radius: 8px;
-  padding: 20px;
-  margin: 20px 0;
-  display: none;
-}
+      .shipping-pickup-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
 
-#pickup-locations-section h3 {
-  margin-top: 0;
-  color: #495057;
-  font-size: 1.2em;
-}
+      @media (max-width: 768px) {
+        .shipping-pickup-options {
+          grid-template-columns: 1fr;
+        }
+      }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
+      .shipping-pickup-choice {
+        display: block;
+        cursor: pointer;
+        margin: 0;
+      }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+      .shipping-pickup-choice input[type="radio"] {
+        display: none;
+      }
 
-.woocommerce-shipping-pickup-choice {
-  background: #f8f9fa;
-  border: 2px solid #e9ecef;
-  border-radius: 12px;
-  padding: 25px;
-  margin: 20px 0;
-}
+      .option-content {
+        display: flex;
+        align-items: center;
+        padding: 20px;
+        border: 2px solid #dee2e6;
+        border-radius: 8px;
+        background: white;
+        transition: all 0.3s ease;
+      }
 
-.woocommerce-shipping-pickup-choice h3 {
-  margin-top: 0;
-  margin-bottom: 20px;
-  color: #2c3e50;
-  font-size: 1.3em;
-  text-align: center;
-}
+      .shipping-pickup-choice:hover .option-content {
+        border-color: var(--wd-primary-color);
+        box-shadow: 0 2px 8px rgba(0, 124, 186, 0.1);
+      }
 
-.shipping-pickup-options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-}
+      .shipping-pickup-choice input[type="radio"]:checked+.option-content {
+        border-color: var(--wd-primary-color);
+        background: rgba(60, 159, 81, 0.075);
+        box-shadow: 0 2px 12px rgba(0, 124, 186, 0.15);
+      }
 
-@media (max-width: 768px) {
-  .shipping-pickup-options {
-    grid-template-columns: 1fr;
-  }
-}
+      .option-icon {
+        font-size: 2em;
+        margin-right: 15px;
+      }
 
-.shipping-pickup-choice {
-  display: block;
-  cursor: pointer;
-  margin: 0;
-}
+      .option-text strong {
+        font-size: 1.1em;
+        color: #2c3e50;
+        display: block;
+        margin-bottom: 5px;
+      }
 
-.shipping-pickup-choice input[type="radio"] {
-  display: none;
-}
+      .option-text p {
+        margin: 0;
+        color: #6c757d;
+        font-size: 0.9em;
+      }
 
-.option-content {
-  display: flex;
-  align-items: center;
-  padding: 20px;
-  border: 2px solid #dee2e6;
-  border-radius: 8px;
-  background: white;
-  transition: all 0.3s ease;
-}
+      .checkout-pickup-mode .woocommerce-shipping-fields {
+        opacity: 0.5;
+        pointer-events: none;
+      }
 
-.shipping-pickup-choice:hover .option-content {
-  border-color: var(--wd-primary-color);
-  box-shadow: 0 2px 8px rgba(0, 124, 186, 0.1);
-}
+      /* Hide specific billing address fields when in pickup mode */
+      body.checkout-pickup-mode #billing_first_name_field,
+      body.checkout-pickup-mode #billing_last_name_field,
+      body.checkout-pickup-mode #billing_company_field,
+      body.checkout-pickup-mode #billing_address_1_field,
+      body.checkout-pickup-mode #billing_address_2_field,
+      body.checkout-pickup-mode #billing_city_field,
+      body.checkout-pickup-mode #billing_postcode_field,
+      body.checkout-pickup-mode #billing_country_field,
+      body.checkout-pickup-mode #billing_state_field,
+      body.checkout-pickup-mode #highway_gate_field {
+        display: none !important;
+      }
 
-.shipping-pickup-choice input[type="radio"]:checked+.option-content {
-  border-color: var(--wd-primary-color);
-  background: rgba(60, 159, 81, 0.075);
-  box-shadow: 0 2px 12px rgba(0, 124, 186, 0.15);
-}
+      /* Ensure email and phone fields remain visible in pickup mode */
+      body.checkout-pickup-mode #billing_email_field,
+      body.checkout-pickup-mode #billing_phone_field {
+        display: block !important;
+      }
 
-.option-icon {
-  font-size: 2em;
-  margin-right: 15px;
-}
+      /* Style for billing section title transition */
+      .woocommerce-billing-fields h3 {
+        transition: all 0.3s ease;
+      }
 
-.option-text strong {
-  font-size: 1.1em;
-  color: #2c3e50;
-  display: block;
-  margin-bottom: 5px;
-}
+      .pickup-validation-error {
+        color: #e2401c !important;
+        background-color: #ffe6e6 !important;
+        border: 1px solid #e2401c !important;
+        padding: 10px !important;
+        border-radius: 4px !important;
+        margin: 10px 0 !important;
+      }
 
-.option-text p {
-  margin: 0;
-  color: #6c757d;
-  font-size: 0.9em;
-}
+      .woocommerce-shipping-pickup-choice .shipping-pickup-options .shipping-option.selected,
+      .woocommerce-shipping-pickup-choice .shipping-pickup-options .pickup-option.selected {
+        transform: scale(1.02);
+      }
 
-.checkout-pickup-mode .woocommerce-shipping-fields {
-  opacity: 0.5;
-  pointer-events: none;
-}
+      /* Red highlight animation for pickup location section */
+      .pickup-location-error-highlight {
+        border-color: #dc3545 !important;
+      }
 
-/* Hide specific billing address fields when in pickup mode */
-body.checkout-pickup-mode #billing_first_name_field,
-body.checkout-pickup-mode #billing_last_name_field,
-body.checkout-pickup-mode #billing_company_field,
-body.checkout-pickup-mode #billing_address_1_field,
-body.checkout-pickup-mode #billing_address_2_field,
-body.checkout-pickup-mode #billing_city_field,
-body.checkout-pickup-mode #billing_postcode_field,
-body.checkout-pickup-mode #billing_country_field,
-body.checkout-pickup-mode #billing_state_field,
-body.checkout-pickup-mode #highway_gate_field {
-  display: none !important;
-}
-
-/* Ensure email and phone fields remain visible in pickup mode */
-body.checkout-pickup-mode #billing_email_field,
-body.checkout-pickup-mode #billing_phone_field {
-  display: block !important;
-}
-
-/* Style for billing section title transition */
-.woocommerce-billing-fields h3 {
-  transition: all 0.3s ease;
-}
-
-.pickup-validation-error {
-  color: #e2401c !important;
-  background-color: #ffe6e6 !important;
-  border: 1px solid #e2401c !important;
-  padding: 10px !important;
-  border-radius: 4px !important;
-  margin: 10px 0 !important;
-}
-
-.woocommerce-shipping-pickup-choice .shipping-pickup-options .shipping-option.selected,
-.woocommerce-shipping-pickup-choice .shipping-pickup-options .pickup-option.selected {
-  transform: scale(1.02);
-}
-
-/* Red highlight animation for pickup location section */
-.pickup-location-error-highlight {
-  border-color: #dc3545 !important;
-}
-
-/* Enhanced styling for pickup location section error state */
-.pickup-location-error-highlight h3 {
-  color: #dc3545 !important;
-  font-weight: bold !important;
-}
-</style>
-<?php
+      /* Enhanced styling for pickup location section error state */
+      .pickup-location-error-highlight h3 {
+        color: #dc3545 !important;
+        font-weight: bold !important;
+      }
+    </style>
+  <?php
   }
 
 
@@ -1398,302 +1398,302 @@ body.checkout-pickup-mode #billing_phone_field {
     $has_pickup = true;    // Always allow pickup if locations are available
 
   ?>
-<div id="shipping-pickup-choice-section" class="woocommerce-shipping-pickup-choice">
-  <h3><?php _e('🚚 How would you like to receive your order?', 'wc-store-pickup'); ?></h3>
-  <div class="shipping-pickup-options">
-    <?php if ($has_shipping): ?>
-    <div class="shipping-option">
-      <label class="shipping-pickup-choice">
-        <input type="radio" name="delivery_method" value="shipping" checked>
-        <div class="option-content">
-          <div class="option-icon">🚚</div>
-          <div class="option-text">
-            <strong><?php _e('Ship to me', 'wc-store-pickup'); ?></strong>
-            <p><?php _e('Delivery to your address', 'wc-store-pickup'); ?></p>
+    <div id="shipping-pickup-choice-section" class="woocommerce-shipping-pickup-choice">
+      <h3><?php _e('🚚 How would you like to receive your order?', 'wc-store-pickup'); ?></h3>
+      <div class="shipping-pickup-options">
+        <?php if ($has_shipping): ?>
+          <div class="shipping-option">
+            <label class="shipping-pickup-choice">
+              <input type="radio" name="delivery_method" value="shipping" checked>
+              <div class="option-content">
+                <div class="option-icon">🚚</div>
+                <div class="option-text">
+                  <strong><?php _e('Ship to me', 'wc-store-pickup'); ?></strong>
+                  <p><?php _e('Delivery to your address', 'wc-store-pickup'); ?></p>
+                </div>
+              </div>
+            </label>
           </div>
-        </div>
-      </label>
-    </div>
-    <?php endif; ?>
+        <?php endif; ?>
 
-    <?php if ($has_pickup): ?>
-    <div class="pickup-option">
-      <label class="shipping-pickup-choice">
-        <input type="radio" name="delivery_method" value="pickup">
-        <div class="option-content">
-          <div class="option-icon">🏪</div>
-          <div class="option-text">
-            <strong><?php _e('Store Pickup', 'wc-store-pickup'); ?></strong>
-            <p><?php _e('Pick up from one of our store', 'wc-store-pickup'); ?></p>
+        <?php if ($has_pickup): ?>
+          <div class="pickup-option">
+            <label class="shipping-pickup-choice">
+              <input type="radio" name="delivery_method" value="pickup">
+              <div class="option-content">
+                <div class="option-icon">🏪</div>
+                <div class="option-text">
+                  <strong><?php _e('Store Pickup', 'wc-store-pickup'); ?></strong>
+                  <p><?php _e('Pick up from one of our store', 'wc-store-pickup'); ?></p>
+                </div>
+              </div>
+            </label>
           </div>
-        </div>
-      </label>
+        <?php endif; ?>
+      </div>
     </div>
-    <?php endif; ?>
-  </div>
-</div>
 
-<style>
-.woocommerce-shipping-pickup-choice {
-  background: #f8f9fa;
-  border: 2px solid #e9ecef;
-  border-radius: 12px;
-  padding: 25px;
-  margin: 20px 0;
-}
-
-.woocommerce-shipping-pickup-choice h3 {
-  margin-top: 0;
-  margin-bottom: 20px;
-  color: #2c3e50;
-  font-size: 1.3em;
-  text-align: center;
-}
-
-.shipping-pickup-options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-}
-
-@media (max-width: 768px) {
-  .shipping-pickup-options {
-    grid-template-columns: 1fr;
-  }
-}
-
-.shipping-pickup-choice {
-  display: block;
-  cursor: pointer;
-  margin: 0;
-}
-
-.shipping-pickup-choice input[type="radio"] {
-  display: none;
-}
-
-.option-content {
-  display: flex;
-  align-items: center;
-  padding: 20px;
-  border: 2px solid #dee2e6;
-  border-radius: 8px;
-  background: white;
-  transition: all 0.3s ease;
-}
-
-.shipping-pickup-choice:hover .option-content {
-  border-color: var(--wd-primary-color);
-  box-shadow: 0 2px 8px rgba(0, 124, 186, 0.1);
-}
-
-.shipping-pickup-choice input[type="radio"]:checked+.option-content {
-  border-color: var(--wd-primary-color);
-  background: rgba(60, 159, 81, 0.075);
-  box-shadow: 0 2px 12px rgba(0, 124, 186, 0.15);
-}
-
-.option-icon {
-  font-size: 2em;
-  margin-right: 15px;
-}
-
-.option-text strong {
-  font-size: 1.1em;
-  color: #2c3e50;
-  display: block;
-  margin-bottom: 5px;
-}
-
-.option-text p {
-  margin: 0;
-  color: #6c757d;
-  font-size: 0.9em;
-}
-
-/* Hide shipping address when in pickup mode */
-body.checkout-pickup-mode .woocommerce-shipping-fields {
-  display: none !important;
-}
-
-/* Also hide shipping address section and shipping to different address checkbox */
-body.checkout-pickup-mode #ship-to-different-address-checkbox,
-body.checkout-pickup-mode .woocommerce-shipping-fields,
-body.checkout-pickup-mode .shipping_address {
-  display: none !important;
-}
-
-/* Hide "Ship to a different address?" section completely */
-body.checkout-pickup-mode .woocommerce-additional-fields__field-wrapper .form-row:has(#ship-to-different-address-checkbox) {
-  display: none !important;
-}
-
-/* Additional selectors to ensure all shipping-related fields are hidden */
-body.checkout-pickup-mode .woocommerce-shipping-totals,
-body.checkout-pickup-mode .woocommerce-checkout-shipping,
-body.checkout-pickup-mode h3:contains("Ship to a different address"),
-body.checkout-pickup-mode label[for="ship-to-different-address-checkbox"] {
-  display: none !important;
-}
-
-/* Hide billing address fields when in pickup mode (except email and phone) */
-body.checkout-pickup-mode #billing_first_name_field,
-body.checkout-pickup-mode #billing_last_name_field,
-body.checkout-pickup-mode #billing_company_field,
-body.checkout-pickup-mode #billing_address_1_field,
-body.checkout-pickup-mode #billing_address_2_field,
-body.checkout-pickup-mode #billing_city_field,
-body.checkout-pickup-mode #billing_state_field,
-body.checkout-pickup-mode #billing_postcode_field,
-body.checkout-pickup-mode #billing_country_field,
-body.checkout-pickup-mode #highway_gate_field {
-  display: none !important;
-}
-
-/* Ensure email and phone fields remain visible and properly styled */
-body.checkout-pickup-mode #billing_email_field,
-body.checkout-pickup-mode #billing_phone_field {
-  display: block !important;
-}
-</style>
-
-<script type="text/javascript">
-jQuery(document).ready(function($) {
-  var isUpdating = false;
-
-  function handleDeliveryMethodChange() {
-    var selectedMethod = $('input[name="delivery_method"]:checked').val();
-
-    if (selectedMethod === 'pickup') {
-      // Show pickup locations and hide shipping address completely
-      $('#pickup-locations-section').slideDown(400);
-      $('.woocommerce-shipping-fields').hide();
-      $('#ship-to-different-address-checkbox').closest('.form-row').hide();
-      $('input[name="pickup_location"]').prop('required', true);
-      $('body').addClass('checkout-pickup-mode');
-
-      // Remove required attribute from shipping fields
-      $('.woocommerce-shipping-fields input, .woocommerce-shipping-fields select').each(function() {
-        var $this = $(this);
-        if ($this.prop('required')) {
-          $this.attr('data-original-required', 'true');
-        }
-        $this.prop('required', false);
-      });
-
-      // Hide billing address fields (except email and phone)
-      $('.woocommerce-billing-fields .form-row').each(function() {
-        var $field = $(this);
-        var fieldId = $field.attr('id');
-
-        // Keep email and phone fields visible as they're needed for order processing
-        if (fieldId && !fieldId.includes('_email') && !fieldId.includes('_phone')) {
-          $field.hide();
-          // Store original required state and remove required attribute
-          var $input = $field.find('input, select');
-          $input.each(function() {
-            var $this = $(this);
-            if ($this.prop('required')) {
-              $this.attr('data-original-required', 'true');
-            }
-            $this.prop('required', false);
-          });
-        }
-      });
-
-      // Uncheck "ship to different address" checkbox
-      $('#ship-to-different-address-checkbox').prop('checked', false);
-
-      // Select store pickup shipping method
-      selectStorePickupShippingMethod();
-    } else {
-      // Hide pickup locations and show shipping address
-      $('#pickup-locations-section').slideUp(400);
-      $('.woocommerce-shipping-fields').show();
-      $('#ship-to-different-address-checkbox').closest('.form-row').show();
-      $('input[name="pickup_location"]').prop('required', false);
-      $('input[name="pickup_location"]').prop('checked', false);
-      $('body').removeClass('checkout-pickup-mode');
-
-      // Show all billing address fields
-      $('.woocommerce-billing-fields .form-row').show();
-
-      // Restore required attributes for shipping fields if "ship to different address" is checked
-      if ($('#ship-to-different-address-checkbox').is(':checked')) {
-        $('.woocommerce-shipping-fields input[data-original-required], .woocommerce-shipping-fields select[data-original-required]')
-          .prop('required', true);
+    <style>
+      .woocommerce-shipping-pickup-choice {
+        background: #f8f9fa;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 25px;
+        margin: 20px 0;
       }
 
-      // Restore required attributes for billing fields
-      $('.woocommerce-billing-fields .form-row').each(function() {
-        var $field = $(this);
-        var $input = $field.find('input, select');
-        $input.each(function() {
-          var $this = $(this);
-          if ($this.attr('data-original-required') === 'true') {
-            $this.prop('required', true);
-            $this.removeAttr('data-original-required');
+      .woocommerce-shipping-pickup-choice h3 {
+        margin-top: 0;
+        margin-bottom: 20px;
+        color: #2c3e50;
+        font-size: 1.3em;
+        text-align: center;
+      }
+
+      .shipping-pickup-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+
+      @media (max-width: 768px) {
+        .shipping-pickup-options {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .shipping-pickup-choice {
+        display: block;
+        cursor: pointer;
+        margin: 0;
+      }
+
+      .shipping-pickup-choice input[type="radio"] {
+        display: none;
+      }
+
+      .option-content {
+        display: flex;
+        align-items: center;
+        padding: 20px;
+        border: 2px solid #dee2e6;
+        border-radius: 8px;
+        background: white;
+        transition: all 0.3s ease;
+      }
+
+      .shipping-pickup-choice:hover .option-content {
+        border-color: var(--wd-primary-color);
+        box-shadow: 0 2px 8px rgba(0, 124, 186, 0.1);
+      }
+
+      .shipping-pickup-choice input[type="radio"]:checked+.option-content {
+        border-color: var(--wd-primary-color);
+        background: rgba(60, 159, 81, 0.075);
+        box-shadow: 0 2px 12px rgba(0, 124, 186, 0.15);
+      }
+
+      .option-icon {
+        font-size: 2em;
+        margin-right: 15px;
+      }
+
+      .option-text strong {
+        font-size: 1.1em;
+        color: #2c3e50;
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .option-text p {
+        margin: 0;
+        color: #6c757d;
+        font-size: 0.9em;
+      }
+
+      /* Hide shipping address when in pickup mode */
+      body.checkout-pickup-mode .woocommerce-shipping-fields {
+        display: none !important;
+      }
+
+      /* Also hide shipping address section and shipping to different address checkbox */
+      body.checkout-pickup-mode #ship-to-different-address-checkbox,
+      body.checkout-pickup-mode .woocommerce-shipping-fields,
+      body.checkout-pickup-mode .shipping_address {
+        display: none !important;
+      }
+
+      /* Hide "Ship to a different address?" section completely */
+      body.checkout-pickup-mode .woocommerce-additional-fields__field-wrapper .form-row:has(#ship-to-different-address-checkbox) {
+        display: none !important;
+      }
+
+      /* Additional selectors to ensure all shipping-related fields are hidden */
+      body.checkout-pickup-mode .woocommerce-shipping-totals,
+      body.checkout-pickup-mode .woocommerce-checkout-shipping,
+      body.checkout-pickup-mode h3:contains("Ship to a different address"),
+      body.checkout-pickup-mode label[for="ship-to-different-address-checkbox"] {
+        display: none !important;
+      }
+
+      /* Hide billing address fields when in pickup mode (except email and phone) */
+      body.checkout-pickup-mode #billing_first_name_field,
+      body.checkout-pickup-mode #billing_last_name_field,
+      body.checkout-pickup-mode #billing_company_field,
+      body.checkout-pickup-mode #billing_address_1_field,
+      body.checkout-pickup-mode #billing_address_2_field,
+      body.checkout-pickup-mode #billing_city_field,
+      body.checkout-pickup-mode #billing_state_field,
+      body.checkout-pickup-mode #billing_postcode_field,
+      body.checkout-pickup-mode #billing_country_field,
+      body.checkout-pickup-mode #highway_gate_field {
+        display: none !important;
+      }
+
+      /* Ensure email and phone fields remain visible and properly styled */
+      body.checkout-pickup-mode #billing_email_field,
+      body.checkout-pickup-mode #billing_phone_field {
+        display: block !important;
+      }
+    </style>
+
+    <script type="text/javascript">
+      jQuery(document).ready(function($) {
+        var isUpdating = false;
+
+        function handleDeliveryMethodChange() {
+          var selectedMethod = $('input[name="delivery_method"]:checked').val();
+
+          if (selectedMethod === 'pickup') {
+            // Show pickup locations and hide shipping address completely
+            $('#pickup-locations-section').slideDown(400);
+            $('.woocommerce-shipping-fields').hide();
+            $('#ship-to-different-address-checkbox').closest('.form-row').hide();
+            $('input[name="pickup_location"]').prop('required', true);
+            $('body').addClass('checkout-pickup-mode');
+
+            // Remove required attribute from shipping fields
+            $('.woocommerce-shipping-fields input, .woocommerce-shipping-fields select').each(function() {
+              var $this = $(this);
+              if ($this.prop('required')) {
+                $this.attr('data-original-required', 'true');
+              }
+              $this.prop('required', false);
+            });
+
+            // Hide billing address fields (except email and phone)
+            $('.woocommerce-billing-fields .form-row').each(function() {
+              var $field = $(this);
+              var fieldId = $field.attr('id');
+
+              // Keep email and phone fields visible as they're needed for order processing
+              if (fieldId && !fieldId.includes('_email') && !fieldId.includes('_phone')) {
+                $field.hide();
+                // Store original required state and remove required attribute
+                var $input = $field.find('input, select');
+                $input.each(function() {
+                  var $this = $(this);
+                  if ($this.prop('required')) {
+                    $this.attr('data-original-required', 'true');
+                  }
+                  $this.prop('required', false);
+                });
+              }
+            });
+
+            // Uncheck "ship to different address" checkbox
+            $('#ship-to-different-address-checkbox').prop('checked', false);
+
+            // Select store pickup shipping method
+            selectStorePickupShippingMethod();
+          } else {
+            // Hide pickup locations and show shipping address
+            $('#pickup-locations-section').slideUp(400);
+            $('.woocommerce-shipping-fields').show();
+            $('#ship-to-different-address-checkbox').closest('.form-row').show();
+            $('input[name="pickup_location"]').prop('required', false);
+            $('input[name="pickup_location"]').prop('checked', false);
+            $('body').removeClass('checkout-pickup-mode');
+
+            // Show all billing address fields
+            $('.woocommerce-billing-fields .form-row').show();
+
+            // Restore required attributes for shipping fields if "ship to different address" is checked
+            if ($('#ship-to-different-address-checkbox').is(':checked')) {
+              $('.woocommerce-shipping-fields input[data-original-required], .woocommerce-shipping-fields select[data-original-required]')
+                .prop('required', true);
+            }
+
+            // Restore required attributes for billing fields
+            $('.woocommerce-billing-fields .form-row').each(function() {
+              var $field = $(this);
+              var $input = $field.find('input, select');
+              $input.each(function() {
+                var $this = $(this);
+                if ($this.attr('data-original-required') === 'true') {
+                  $this.prop('required', true);
+                  $this.removeAttr('data-original-required');
+                }
+              });
+            });
+
+            // Select regular shipping method
+            selectRegularShippingMethod();
+          }
+
+          // Trigger checkout update
+          if (!isUpdating) {
+            $('body').trigger('update_checkout');
+          }
+        }
+
+        function selectStorePickupShippingMethod() {
+          var pickupMethod = $(
+            'input[name^="shipping_method"][value*="store_pickup"], input[name^="shipping_method"][value*="local_pickup"]'
+          ).first();
+          if (pickupMethod.length) {
+            pickupMethod.prop('checked', true);
+          }
+        }
+
+        function selectRegularShippingMethod() {
+          var regularMethod = $('input[name^="shipping_method"]').filter(function() {
+            var value = $(this).val();
+            return value && !value.includes('store_pickup') && !value.includes('local_pickup');
+          }).first();
+
+          if (regularMethod.length) {
+            regularMethod.prop('checked', true);
+          }
+        }
+
+        // Event handlers
+        $(document).on('change', 'input[name="delivery_method"]', handleDeliveryMethodChange);
+
+        // Handle the "Ship to different address" checkbox to ensure it doesn't interfere
+        $(document).on('change', '#ship-to-different-address-checkbox', function() {
+          var selectedMethod = $('input[name="delivery_method"]:checked').val();
+          if (selectedMethod === 'pickup') {
+            // If pickup is selected, always keep this unchecked and hidden
+            $(this).prop('checked', false);
+            $('.woocommerce-shipping-fields').hide();
           }
         });
+
+        $(document.body).on('updated_checkout', function() {
+          isUpdating = true;
+          setTimeout(function() {
+            isUpdating = false;
+            // Re-apply the correct state after checkout update
+            // handleDeliveryMethodChange();
+          }, 100);
+        });
+
+        // Initialize on page load
+        handleDeliveryMethodChange();
       });
-
-      // Select regular shipping method
-      selectRegularShippingMethod();
-    }
-
-    // Trigger checkout update
-    if (!isUpdating) {
-      $('body').trigger('update_checkout');
-    }
-  }
-
-  function selectStorePickupShippingMethod() {
-    var pickupMethod = $(
-      'input[name^="shipping_method"][value*="store_pickup"], input[name^="shipping_method"][value*="local_pickup"]'
-    ).first();
-    if (pickupMethod.length) {
-      pickupMethod.prop('checked', true);
-    }
-  }
-
-  function selectRegularShippingMethod() {
-    var regularMethod = $('input[name^="shipping_method"]').filter(function() {
-      var value = $(this).val();
-      return value && !value.includes('store_pickup') && !value.includes('local_pickup');
-    }).first();
-
-    if (regularMethod.length) {
-      regularMethod.prop('checked', true);
-    }
-  }
-
-  // Event handlers
-  $(document).on('change', 'input[name="delivery_method"]', handleDeliveryMethodChange);
-
-  // Handle the "Ship to different address" checkbox to ensure it doesn't interfere
-  $(document).on('change', '#ship-to-different-address-checkbox', function() {
-    var selectedMethod = $('input[name="delivery_method"]:checked').val();
-    if (selectedMethod === 'pickup') {
-      // If pickup is selected, always keep this unchecked and hidden
-      $(this).prop('checked', false);
-      $('.woocommerce-shipping-fields').hide();
-    }
-  });
-
-  $(document.body).on('updated_checkout', function() {
-    isUpdating = true;
-    setTimeout(function() {
-      isUpdating = false;
-      // Re-apply the correct state after checkout update
-      // handleDeliveryMethodChange();
-    }, 100);
-  });
-
-  // Initialize on page load
-  handleDeliveryMethodChange();
-});
-</script>
-<?php
+    </script>
+  <?php
   }
 
   /**
@@ -1713,247 +1713,247 @@ jQuery(document).ready(function($) {
     }
 
   ?>
-<!-- Store Locations Section (Hidden by default) -->
-<div id="pickup-locations-section" class="pickup-locations-wrapper" style="display: none;">
-  <h3>🏪 <?php _e('Choose Store Location', 'wc-store-pickup'); ?></h3>
+    <!-- Store Locations Section (Hidden by default) -->
+    <div id="pickup-locations-section" class="pickup-locations-wrapper" style="display: none;">
+      <h4>🏪 <?php _e('Choose Store Location', 'wc-store-pickup'); ?></h4>
 
-  <div class="pickup-location-cards">
-    <?php foreach ($store_locations as $index => $location): ?>
-    <div class="pickup-location-card">
-      <label class="pickup-location-choice">
-        <input type="radio" name="pickup_location" value="<?php echo esc_attr($location['id']); ?>"
-          <?php echo $index === 0 ? 'checked="checked"' : ''; ?> required>
-        <div class="location-card-content">
-          <div class="location-icon">🏪</div>
-          <div class="location-info">
-            <h4 class="location-name"><?php echo esc_html($location['name']); ?></h4>
-            <p class="location-address">
-              <span class="address-icon">📍</span>
-              <?php echo esc_html($location['address']); ?>
-            </p>
-            <?php if (!empty($location['phone'])): ?>
-            <p class="location-phone">
-              <span class="phone-icon">📞</span>
-              <?php echo esc_html($location['phone']); ?>
-            </p>
-            <?php endif; ?>
-            <?php if (!empty($location['hours'])): ?>
-            <p class="location-hours">
-              <span class="hours-icon">🕒</span>
-              <?php echo esc_html($location['hours']); ?>
-            </p>
-            <?php endif; ?>
+      <div class="pickup-location-cards">
+        <?php foreach ($store_locations as $index => $location): ?>
+          <div class="pickup-location-card">
+            <label class="pickup-location-choice">
+              <input type="radio" name="pickup_location" value="<?php echo esc_attr($location['id']); ?>"
+                <?php echo $index === 0 ? 'checked="checked"' : ''; ?> required>
+              <div class="location-card-content">
+                <div class="location-icon">🏪</div>
+                <div class="location-info">
+                  <h4 class="location-name"><?php echo esc_html($location['name']); ?></h4>
+                  <p class="location-address">
+                    <span class="address-icon">📍</span>
+                    <?php echo esc_html($location['address']); ?>
+                  </p>
+                  <?php if (!empty($location['phone'])): ?>
+                    <p class="location-phone">
+                      <span class="phone-icon">📞</span>
+                      <?php echo esc_html($location['phone']); ?>
+                    </p>
+                  <?php endif; ?>
+                  <?php if (!empty($location['hours'])): ?>
+                    <p class="location-hours">
+                      <span class="hours-icon">🕒</span>
+                      <?php echo esc_html($location['hours']); ?>
+                    </p>
+                  <?php endif; ?>
+                </div>
+                <div class="location-check-mark">✓</div>
+              </div>
+            </label>
           </div>
-          <div class="location-check-mark">✓</div>
-        </div>
-      </label>
+        <?php endforeach; ?>
+      </div>
     </div>
-    <?php endforeach; ?>
-  </div>
-</div>
 
-<style>
-/* Pickup Locations Section Styles */
-.pickup-locations-wrapper {
-  background: #f8f9fa;
-  border: 2px solid #e9ecef;
-  border-radius: 12px;
-  padding: 25px;
-  margin: 20px 0;
-}
+    <style>
+      /* Pickup Locations Section Styles */
+      .pickup-locations-wrapper {
+        background: #f8f9fa;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 25px;
+        margin: 20px 0;
+      }
 
-.pickup-locations-wrapper h3 {
-  margin-top: 0;
-  margin-bottom: 20px;
-  color: #2c3e50;
-  font-size: 1.2em;
-}
+      .pickup-locations-wrapper h3 {
+        margin-top: 0;
+        margin-bottom: 20px;
+        color: #2c3e50;
+        font-size: 1.2em;
+      }
 
-.pickup-location-cards {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 15px;
-}
+      .pickup-location-cards {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
 
-.pickup-location-card {
-  margin: 0;
-}
+      .pickup-location-card {
+        margin: 0;
+      }
 
-.pickup-location-choice {
-  display: block;
-  cursor: pointer;
-  margin: 0;
-}
+      .pickup-location-choice {
+        display: block;
+        cursor: pointer;
+        margin: 0;
+      }
 
-.pickup-location-choice input[type="radio"] {
-  display: none;
-}
+      .pickup-location-choice input[type="radio"] {
+        display: none;
+      }
 
-.location-card-content {
-  display: flex;
-  align-items: flex-start;
-  padding: 20px;
-  border: 2px solid #dee2e6;
-  border-radius: 8px;
-  background: white;
-  transition: all 0.3s ease;
-}
+      .location-card-content {
+        display: flex;
+        align-items: flex-start;
+        padding: 20px;
+        border: 2px solid #dee2e6;
+        border-radius: 8px;
+        background: white;
+        transition: all 0.3s ease;
+      }
 
-.pickup-location-choice:hover .location-card-content {
-  border-color: var(--wd-primary-color);
-  box-shadow: 0 2px 8px rgba(0, 124, 186, 0.1);
-}
+      .pickup-location-choice:hover .location-card-content {
+        border-color: var(--wd-primary-color);
+        box-shadow: 0 2px 8px rgba(0, 124, 186, 0.1);
+      }
 
-.pickup-location-choice input[type="radio"]:checked+.location-card-content {
-  border-color: var(--wd-primary-color);
-  background: rgba(60, 159, 81, 0.075);
-  box-shadow: 0 2px 12px rgba(0, 124, 186, 0.15);
-}
+      .pickup-location-choice input[type="radio"]:checked+.location-card-content {
+        border-color: var(--wd-primary-color);
+        background: rgba(60, 159, 81, 0.075);
+        box-shadow: 0 2px 12px rgba(0, 124, 186, 0.15);
+      }
 
-.location-icon {
-  font-size: 2em;
-  margin-right: 15px;
-  flex-shrink: 0;
-}
+      .location-icon {
+        font-size: 2em;
+        margin-right: 15px;
+        flex-shrink: 0;
+      }
 
-.location-info {
-  flex: 1;
-}
+      .location-info {
+        flex: 1;
+      }
 
-.location-check-mark {
-  font-size: 1.5em;
-  color: var(--wd-primary-color);
-  font-weight: bold;
-  margin-left: 15px;
-  opacity: 0;
-  transform: scale(0.5);
-  transition: all 0.3s ease;
-  flex-shrink: 0;
-}
+      .location-check-mark {
+        font-size: 1.5em;
+        color: var(--wd-primary-color);
+        font-weight: bold;
+        margin-left: 15px;
+        opacity: 0;
+        transform: scale(0.5);
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+      }
 
-.pickup-location-choice input[type="radio"]:checked+.location-card-content .location-check-mark {
-  opacity: 1;
-  transform: scale(1);
-}
+      .pickup-location-choice input[type="radio"]:checked+.location-card-content .location-check-mark {
+        opacity: 1;
+        transform: scale(1);
+      }
 
-.location-name {
-  margin: 0 0 8px 0;
-  color: #2c3e50;
-  font-size: 1.1em;
-  font-weight: 600;
-}
+      .location-name {
+        margin: 0 0 8px 0;
+        color: #2c3e50;
+        font-size: 1.1em;
+        font-weight: 600;
+      }
 
-.location-address,
-.location-phone,
-.location-hours {
-  margin: 5px 0;
-  color: #495057;
-  font-size: 0.9em;
-  display: flex;
-  align-items: center;
-}
+      .location-address,
+      .location-phone,
+      .location-hours {
+        margin: 5px 0;
+        color: #495057;
+        font-size: 0.9em;
+        display: flex;
+        align-items: center;
+      }
 
-.address-icon,
-.phone-icon,
-.hours-icon {
-  margin-right: 8px;
-  font-size: 0.9em;
-}
+      .address-icon,
+      .phone-icon,
+      .hours-icon {
+        margin-right: 8px;
+        font-size: 0.9em;
+      }
 
-@media (max-width: 768px) {
-  .pickup-location-cards {
-    gap: 10px;
-  }
+      @media (max-width: 768px) {
+        .pickup-location-cards {
+          gap: 10px;
+        }
 
-  .location-card-content {
-    padding: 15px;
-  }
+        .location-card-content {
+          padding: 15px;
+        }
 
-  .location-icon {
-    font-size: 1.5em;
-    margin-right: 10px;
-  }
-}
+        .location-icon {
+          font-size: 1.5em;
+          margin-right: 10px;
+        }
+      }
 
-.pickup-validation-error {
-  color: #e2401c !important;
-  background-color: #ffe6e6 !important;
-  border: 1px solid #e2401c !important;
-  padding: 10px !important;
-  border-radius: 4px !important;
-  margin: 10px 0 !important;
-}
+      .pickup-validation-error {
+        color: #e2401c !important;
+        background-color: #ffe6e6 !important;
+        border: 1px solid #e2401c !important;
+        padding: 10px !important;
+        border-radius: 4px !important;
+        margin: 10px 0 !important;
+      }
 
-.pickup-info-notice {
-  background: #e7f3ff;
-  border: 1px solid #b8daff;
-  border-radius: 8px;
-  padding: 20px;
-  margin-top: 20px;
-}
+      .pickup-info-notice {
+        background: #e7f3ff;
+        border: 1px solid #b8daff;
+        border-radius: 8px;
+        padding: 20px;
+        margin-top: 20px;
+      }
 
-/* Validation error styles */
-.pickup-validation-error {
-  color: #e74c3c !important;
-  background-color: #ffeaea !important;
-  border: 1px solid #e74c3c !important;
-  padding: 12px !important;
-  border-radius: 6px !important;
-  margin: 15px 0 !important;
-  font-weight: 500;
-}
+      /* Validation error styles */
+      .pickup-validation-error {
+        color: #e74c3c !important;
+        background-color: #ffeaea !important;
+        border: 1px solid #e74c3c !important;
+        padding: 12px !important;
+        border-radius: 6px !important;
+        margin: 15px 0 !important;
+        font-weight: 500;
+      }
 
-/* Animation for smooth transitions */
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    max-height: 0;
-    transform: translateY(-10px);
-  }
+      /* Animation for smooth transitions */
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          max-height: 0;
+          transform: translateY(-10px);
+        }
 
-  to {
-    opacity: 1;
-    max-height: 500px;
-    transform: translateY(0);
-  }
-}
+        to {
+          opacity: 1;
+          max-height: 500px;
+          transform: translateY(0);
+        }
+      }
 
-@keyframes slideUp {
-  from {
-    opacity: 1;
-    max-height: 500px;
-    transform: translateY(0);
-  }
+      @keyframes slideUp {
+        from {
+          opacity: 1;
+          max-height: 500px;
+          transform: translateY(0);
+        }
 
-  to {
-    opacity: 0;
-    max-height: 0;
-    transform: translateY(-10px);
-  }
-}
-</style>
+        to {
+          opacity: 0;
+          max-height: 0;
+          transform: translateY(-10px);
+        }
+      }
+    </style>
 
-<script type="text/javascript">
-jQuery(document).ready(function($) {
-  function validatePickupSelection() {
-    var selectedLocation = $('input[name="pickup_location"]:checked').val();
-    $('.pickup-validation-error').remove();
+    <script type="text/javascript">
+      jQuery(document).ready(function($) {
+        function validatePickupSelection() {
+          var selectedLocation = $('input[name="pickup_location"]:checked').val();
+          $('.pickup-validation-error').remove();
 
-    if (!selectedLocation) {
-      $('#pickup-locations-section').append(
-        '<div class="pickup-validation-error woocommerce-error" style="margin-top: 10px;"><?php _e('Please select a pickup location.', 'wc-store-pickup'); ?></div>'
-      );
-      return false;
-    }
-    return true;
-  }
+          if (!selectedLocation) {
+            $('#pickup-locations-section').append(
+              '<div class="pickup-validation-error woocommerce-error" style="margin-top: 10px;"><?php _e('Please select a pickup location.', 'wc-store-pickup'); ?></div>'
+            );
+            return false;
+          }
+          return true;
+        }
 
-  // Event handlers for pickup location selection
-  $(document).on('change', 'input[name="pickup_location"]', function() {
-    validatePickupSelection();
-  });
-});
-</script>
+        // Event handlers for pickup location selection
+        $(document).on('change', 'input[name="pickup_location"]', function() {
+          validatePickupSelection();
+        });
+      });
+    </script>
 <?php
   }
 }
