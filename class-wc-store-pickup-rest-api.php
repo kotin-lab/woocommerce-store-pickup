@@ -104,6 +104,7 @@ class WC_Store_Pickup_REST_API
   {
     add_filter('woocommerce_rest_pre_insert_shop_order_object', array($this, 'validate_custom_fields'), 10, 3);
     add_action('woocommerce_rest_insert_shop_order_object', array($this, 'save_order_custom_fields'), 10, 3);
+    add_filter('woocommerce_rest_prepare_shop_order_object', array($this, 'get_order_store_pickup_location'), 10, 3);
   }
 
   /**
@@ -311,5 +312,30 @@ class WC_Store_Pickup_REST_API
         );
       }
     }
+  }
+
+  /**
+   * Add pickup location info to order data REST API response
+   * "pickup_location": array|null
+   */
+  public function get_order_store_pickup_location($response, $order, $request)
+  {
+    if ($order->get_meta('_is_pickup_order') === 'yes') {
+      $pickup_data = $order->get_meta('_pickup_location_data');
+      error_log(print_r($pickup_data, true));
+
+      $response->data['pickup_location'] = array(
+        'id' => $pickup_data['id'],
+        'name' => $pickup_data['name'] ?? '',
+        'address' => $pickup_data['address'] ?? '',
+        'phone' => $pickup_data['phone'] ?? '',
+        'hours' => $pickup_data['hours'] ?? '',
+        'enabled' => $pickup_data['enabled'] ?? true,
+      );
+    } else {
+      $response->data['pickup_location'] = null;
+    }
+
+    return $response;
   }
 }
